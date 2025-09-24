@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জাতীয় শিশু-যুব কল্যাণ কর্মসূচি - NCYWP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #0a192f;
+            background-image: radial-gradient(circle at center, #1c3a5e 0%, #0a192f 100%);
+            color: #ccd6f6;
+            overflow-x: hidden;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .navbar {
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .navbar-scrolled {
+            background-color: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #64ffda, #8892b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .section-card {
+            background-color: rgba(10, 25, 47, 0.7);
+            border: 1px solid #1f2b4e;
+            border-radius: 12px;
+            transition: all 0.3s ease-in-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .section-card:hover {
+            transform: translateY(-8px);
+            border-color: #64ffda;
+            box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #64ffda, #1e90ff);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(100, 255, 218, 0.7);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="navbar fixed top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-12 py-3">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold text-white tracking-wider">
+                <a href="#" class="gradient-text">NCYWP</a>
+            </div>
+            <nav class="hidden md:flex flex-wrap space-x-2">
+                <a href="#vision" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm">ভিশন</a>
+                <a href="#goals" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ১</a>
+                <a href="#platform" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ২</a>
+                <a href="#future-she-leads" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৩</a>
+                <a href="#national-silence-hour" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৪</a>
+                <a href="#national-child-parliament-day" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৫</a>
+                <a href="#green-holiday-day" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৬</a>
+                <a href="#national-child-counseling-robot" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৭</a>
+                <a href="#history-story-box" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৮</a>
+                <a href="#book-passport" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ৯</a>
+                <a href="#national-appreciation-movement" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ১০</a>
+                <a href="#dream-map-program" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ১১</a>
+                <a href="#art-village" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ১২</a>
+                <a href="#heritage-train" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> ধারণা ১৩</a>
+                <a href="#conclusion" class="text-gray-300 hover:text-teal-300 transition-colors duration-300 text-sm"> পরিশেষে</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-20">
+        <div class="reveal">
+            <!-- New text added above the image -->
+            <div class="mb-6">
+                <h2 class="text-xl md:text-2xl font-semibold text-gray-200">জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজ</h2>
+                <h3 class="text-lg md:text-xl font-medium text-teal-300 mt-1">জেসিপিএসসি উদ্ভাবনী মেলা ২০২৫</h3>
+            </div>
+
+            <!-- Added Image/Logo -->
+            <img src="https://i.ibb.co/rG8LQy3C/IMG-20250924-WA0005.jpg" alt="JCPASC Logo"
+                 class="w-full max-w-xl mx-auto object-contain rounded-lg mb-6 border-2 border-teal-500/30 shadow-lg shadow-teal-500/20">
+
+            <h1 class="mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-100 leading-tight">
+                জাতীয় শিশু-যুব কল্যাণ কর্মসূচি
+            </h1>
+
+            <!-- New Image Added Here -->
+            <div class="mt-12">
+                 <img src="https://i.ibb.co/nNdhmNy3/IMG-20250924-WA0003.jpg" alt="NCYWP Details" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-6xl">
+            </div>
+
+            <p class="mt-8 max-w-3xl mx-auto text-base md:text-lg text-gray-400">
+                শিশু ও যুবদের মেধা, স্বাস্থ্য এবং নেতৃত্বের বিকাশের মাধ্যমে একটি উন্নত ও সমৃদ্ধ বাংলাদেশ গড়ার লক্ষ্যে আমাদের এই উদ্ভাবনী উদ্যোগ।
+            </p>
+
+        </div>
+    </section>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <!-- Vision Section -->
+        <section id="vision" class="mt-0 mb-16 md:mb-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">আমাদের ভিশন</h2>
+            <p class="max-w-4xl mx-auto text-lg md:text-xl text-gray-300 mb-8">
+                আমরা এমন একটি ভবিষ্যৎ বাংলাদেশের স্বপ্ন দেখি, যেখানে প্রতিটি শিশু ও তরুণ তাদের সম্ভাবনাকে পুরোপুরি কাজে লাগাতে পারবে এবং দেশের অগ্রগতিতে সক্রিয়ভাবে অবদান রাখবে।
+            </p>
+            <div class="section-card p-8 md:p-12">
+                <p class="text-xl md:text-2xl font-medium text-white italic">
+                    "প্রতিটি শিশু ও যুব যেন নিরাপদ, সুস্থ, শিক্ষিত ও সৃজনশীল হয়ে সমাজে অবদান রাখতে পারে।"
+                </p>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 1 -->
+        <section id="goals" class="my-16 md:my-24 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 gradient-text">উদ্ভাবনী ধারণা ১: Mental Health Red Card</h2>
+
+            <div class="mb-12">
+                 <img src="https://i.ibb.co/S44H2Qj9/IMG-20250924-WA0009.jpg" alt="Mental Health Red Card Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain">
+            </div>
+
+            <div class="section-card p-8 md:p-12 text-left">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-teal-300">কাজের ধরণ</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-300">
+                            <li>প্রতিটি স্কুলে শিক্ষকদের হাতে থাকবে বিশেষ “Mental Health Red Card”।</li>
+                            <li>যদি কোনো শিক্ষার্থী হঠাৎ ক্লাসে নীরব, অস্বাভাবিক আচরণকারী, আক্রমণাত্মক, কান্নাকাটি করা বা অতিরিক্ত চাপগ্রস্ত মনে হয়, তখন শিক্ষক শাস্তির বদলে তাকে এই রেড কার্ড দেখাবেন।</li>
+                            <li>এটি সংকেত দেবে যে শিশুটির মানসিক সহায়তা প্রয়োজন। পরে তাকে স্কুল কাউন্সেলর বা বিশেষায়িত টিমের কাছে পাঠানো হবে।</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-teal-300">গুরুত্ব</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-300">
+                            <li>মানসিক সমস্যাকে শাস্তি নয়, সহায়তা হিসেবে দেখা হবে।</li>
+                            <li>শিক্ষক, অভিভাবক ও কাউন্সেলরের মধ্যে একটি সেতুবন্ধন তৈরি হবে।</li>
+                            <li>শিশুরা অনুভব করবে যে তাদের কণ্ঠস্বর শোনা হচ্ছে।</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-teal-300">প্রভাব</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-300">
+                            <li>মানসিক স্বাস্থ্য সমস্যা প্রাথমিক পর্যায়েই শনাক্ত হবে।</li>
+                            <li>শিক্ষার্থীদের মধ্যে আত্মবিশ্বাস ও নিরাপত্তা বাড়বে।</li>
+                            <li>একটি সহমর্মিতামূলক ও মানসিকভাবে সুস্থ স্কুল পরিবেশ গড়ে উঠবে।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 2 -->
+        <section id="platform" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ২: Advanced Vision</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: "Every Child, A Mini Innovator"</p>
+
+            <img src="https://i.ibb.co/4nPsD71M/IMG-20250924-WA0002.jpg" alt="Advanced Vision Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li>প্রতিটি শিশুই ভেতরে ভেতরে একেকজন সম্ভাবনাময় উদ্ভাবক। এই প্রোগ্রামের লক্ষ্য হলো তাদের সেই সৃজনশীলতাকে খুঁজে বের করা ও বাস্তব প্রয়োগের সুযোগ করে দেওয়া।</li>
+                    <li>শিশুদের শেখানো হবে কিভাবে ছোট ছোট সমস্যার সমাধান তৈরি করে বড় পরিবর্তনের পথে এগোনো যায়।</li>
+                    <li>প্রোগ্রামটি নেতৃত্ব, সমস্যা সমাধান দক্ষতা, দলগত কাজের মানসিকতা এবং আত্মবিশ্বাস গড়ে তুলবে ছোটবেলা থেকেই।</li>
+                    <li>তাদের নতুন নতুন ধারণা শুধু বিদ্যালয় বা পরিবারেই সীমাবদ্ধ থাকবে না, বরং সমাজ উন্নয়ন ও জাতীয় অগ্রগতিতেও গুরুত্বপূর্ণ অবদান রাখবে।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 3 -->
+        <section id="future-she-leads" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৩: Future She Leads</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: “See the world through her eyes”</p>
+
+            <img src="https://i.ibb.co/dsQLTMrD/IMG-20250924-WA0010.jpg" alt="Future She Leads Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    “Future SheLeads” হলো কন্যা শিশুদের নেতৃত্ব ও উদ্ভাবনী ক্ষমতা গড়ে তোলার একটি বিশেষ উদ্যোগ। এ প্রকল্পের মাধ্যমে মেয়েরা ছোটবেলা থেকেই নিজেদের স্বপ্ন, সৃজনশীল চিন্তা এবং সামাজিক দায়বদ্ধতাকে প্রকাশ করতে শিখবে। এর মাধ্যমে ভবিষ্যতের নারী নেতৃত্বের ভিত্তি শক্তিশালী হবে এবং সমাজে সমতা ও অগ্রগতির পথ তৈরি হবে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">প্রচেষ্টা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li>কন্যা শিশুদের ভেতরে নেতৃত্ব ও সৃজনশীলতার বিকাশ।</li>
+                    <li>সমস্যা সমাধান ও আত্মবিশ্বাস বাড়ানোর সুযোগ।</li>
+                    <li>স্কুল কলেজে বিশেষ লিডারশিপ ও উদ্ভাবনী কর্মশালা।</li>
+                    <li>মেয়েদের স্বপ্ন, প্রকল্প ও সামাজিক উদ্ভাবনের উপস্থাপন।</li>
+                    <li>সরকারের নীতি ও পরিকল্পনায় মেয়েদের ধারণার অন্তর্ভুক্তি।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 4 -->
+        <section id="national-silence-hour" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৪: National Silence Hour</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: Mental Peace</p>
+
+            <img src="https://i.ibb.co/twqCrDjY/IMG-20250924-WA0008.jpg" alt="National Silence Hour Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    National Silence Hour হলো প্রতিদিন একটি নির্দিষ্ট সময়, যখন শিশুদের মানসিক শান্তি, মনোযোগ ও পুনরুজ্জীবনের জন্য নিঃশব্দে থাকার অনুশীলন চালানো হয়। এই সময়ে শিশুদের প্রযুক্তি, শব্দ এবং ব্যস্ততা থেকে বিরতি নেওয়া হয়, যা তাদের মানসিক সুস্থতা, সৃজনশীলতা এবং ধৈর্যশীলতা বৃদ্ধিতে সহায়ক।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">শিশু-তরুণদের জন্য উপযোগিতা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>মানসিক শান্তি:</b> শান্ত পরিবেশে থাকা শিশুরা চাপ মুক্ত অনুভব করে।</li>
+                    <li><b>মনোযোগ ও ফোকাস:</b> পড়াশোনা বা সৃজনশীল কাজে মনোযোগ ধরে রাখতে সাহায্য করে।</li>
+                    <li><b>সৃজনশীলতা বৃদ্ধি:</b> ধীর ও শান্ত মুহূর্তে শিশুর কল্পনা ও চিন্তাভাবনা প্রসারিত হয়।</li>
+                    <li><b>প্রযুক্তি ও ব্যস্ততা থেকে বিরতি:</b> মোবাইল, টিভি বা কম্পিউটার থেকে সাময়িক বিরতি নেওয়া শিশুর মানসিক স্বাস্থ্য রক্ষা করে।</li>
+                    <li><b>সামাজিক ও মানসিক গুণাবলী:</b> ধৈর্য, সহমর্মিতা ও সামাজিক মূল্যবোধ গড়ে তোলে।</li>
+                    <li><b>স্বপরিচয় ও আত্মমূল্যায়ন:</b> শিশু নিজেকে বোঝার এবং নিজের অনুভূতি মূল্যায়ন করার সুযোগ পায়।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 5 -->
+        <section id="national-child-parliament-day" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৫: National Child Parliament Day</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: "শিশুরা ভাবুক, দেশ এগিয়ে যাক"</p>
+
+            <img src="https://i.ibb.co/ycRkSPJw/IMG-20250924-WA0011.jpg" alt="National Child Parliament Day Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    National Child Parliament Day হলো একটি বিশেষ দিন, যেখানে শিশু ও তরুণরা নিজস্ব সংসদে অংশগ্রহণ করে। এটি শিশুদের গণতান্ত্রিক মূল্যবোধ, নেতৃত্বগুণ এবং সামাজিক জবাবদিহিতার শিক্ষা দেয়। শিশুদের মতামত ও সৃজনশীল চিন্তাভাবনা প্রকাশের সুযোগ তৈরি করে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">শিশু ও তরুণদের জন্য উপযোগিতা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>নেতৃত্ব ও আত্মবিশ্বাস:</b> শিশুদের নেতৃত্ব দক্ষতা ও আত্মবিশ্বাস বৃদ্ধি পায়।</li>
+                    <li><b>গণতান্ত্রিক শিক্ষা:</b> শিশুদের ভোট, বিতর্ক এবং সিদ্ধান্ত গ্রহণের প্রক্রিয়া বোঝায়।</li>
+                    <li><b>সৃজনশীল মতামত প্রকাশ:</b> শিশু ও তরুণরা সমাজের সমস্যা ও সমাধান নিয়ে ভাবতে শিখে।</li>
+                    <li><b>সামাজিক সচেতনতা:</b> শিশুদের সমাজ ও পরিবেশের প্রতি দায়িত্ববোধ গড়ে তোলে।</li>
+                    <li><b>যোগাযোগ ও দলগত দক্ষতা:</b> শিশুদের বিতর্ক, আলোচনা ও দলগত কাজের মাধ্যমে দক্ষতা বৃদ্ধি পায়।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 6 -->
+        <section id="green-holiday-day" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৬: green holiday day.</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: A holiday that heals the earth.</p>
+
+            <img src="https://i.ibb.co/pgvB8sC/IMG-20250924-WA0016.jpg" alt="Green Holiday Day Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    'গ্রিন হলিডে ডে' হলো একটি ব্যতিক্রমী ছুটি যা পরিবেশের প্রতি ভালোবাসা থেকে উদ্ভূত। এই দিনে সবাই মিলে প্রকৃতিকে সুস্থ করতে হাতে হাত মিলিয়ে কাজ করে। এর মূল উদ্দেশ্য হলো আনন্দ ও বিনোদনের পাশাপাশি পরিবেশ সচেতনতাকে সবার মাঝে ছড়িয়ে দেওয়া।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">শিশু ও তরুণদের জন্য উদ্ভাবনী কার্যক্রম:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>গাছ বন্ধুর যত্ন:</b> শিশুরা একটি করে গাছ রোপণ করবে এবং সেটিকে "গাছ বন্ধু" হিসেবে নাম দেবে। প্রতি বছর এই দিনে তারা সেই বন্ধুর যত্ন নেবে।</li>
+                    <li><b>বর্জ্য থেকে শিল্প:</b> ফেলে দেওয়া জিনিসপত্র দিয়ে নতুন কিছু তৈরি করা। এটি "আর্ট ফ্রম ট্র্যাশ" নামে একটি মজার প্রতিযোগিতার অংশ হবে।</li>
+                    <li><b>প্রকৃতি অভিযান:</b> তরুণরা প্রকৃতির ছবি তুলে এবং স্কেচ করে একটি ডিজিটাল জার্নাল তৈরি করবে।</li>
+                    <li><b>সবুজ চত্বর:</b> পরিত্যক্ত জায়গায় সবাই মিলে গাছ লাগিয়ে একটি "সবুজ চত্বর" তৈরি করবে। এটি তাদের এলাকার সৌন্দর্য বৃদ্ধি করবে।</li>
+                </ul>
+                <p class="text-lg md:text-xl text-gray-300 mt-6 italic">
+                    এই দিনটি গতানুগতিক ছুটির দিনের চেয়ে ভিন্ন হবে কারণ এটি শিক্ষা এবং আনন্দকে একত্রিত করবে
+                </p>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 7 -->
+        <section id="national-child-counseling-robot" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৭: The National Child Counseling Robot.</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: easy solution for children's problems - Just one call away</p>
+
+            <img src="https://i.ibb.co/LD4J4mZw/IMG-20250924-WA0006.jpg" alt="The National Child Counseling Robot Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    'জাতীয় শিশু পরামর্শ রোবট' হলো একটি কৃত্রিম বুদ্ধিমত্তা (AI) ভিত্তিক প্ল্যাটফর্ম। এটি এমন একটি রোবট বা চ্যাটবট যা ২৪/৭ শিশুদের জন্য মানসিক সহায়তা প্রদান করে। অনেক সময় শিশুরা এমন কিছু সমস্যা নিয়ে ভোগে যা তারা পরিবার বা বন্ধুদের কাছে বলতে পারে না। যেমন- পড়াশোনার চাপ, bullied হওয়া, একা থাকা, বা পারিবারিক কোনো সমস্যা। এই রোবট শিশুদের সেই সব গোপন কথা বা কষ্টগুলো শোনার জন্য একটি নিরাপদ এবং গোপনীয় প্ল্যাটফর্ম দেবে। এটি শিশুদের সাথে বন্ধুত্বপূর্ণ কথোপকথনের মাধ্যমে তাদের মানসিক চাপ কমাতে এবং সুস্থ থাকতে সাহায্য করবে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">উপকারিতা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>সহজলভ্যতা ও গোপনীয়তা:</b> শিশুরা যখন তখন, তাদের যেকোনো সমস্যা নিয়ে এই রোবটের সাথে কথা বলতে পারবে, সম্পূর্ণ গোপনীয়তা বজায় রেখে।</li>
+                    <li><b>কঠিন সমস্যার সমাধান:</b> এই রোবট এমন সব সমস্যার সমাধান দেবে যা শিশুরা সাধারণত বাবা-মা বা বন্ধুদের কাছে বলতে লজ্জা পায় বা ভয় পায়, যেমন - অনলাইন হয়রানি, পড়াশোনার চাপ বা ব্যক্তিগত সমস্যা।</li>
+                    <li><b>মানসিক চাপ মোকাবিলা:</b> এটি শিশুদের মানসিক চাপ এবং একাকীত্ব কমাতে সাহায্য করবে।</li>
+                    <li><b>পেশাদার সহায়তা:</b> যখন প্রয়োজন হবে, রোবটটি শিশুদেরকে একজন পেশাদার কাউন্সেলরের কাছে যাওয়ার জন্য উৎসাহিত করবে।</li>
+                </ul>
+                 <p class="text-lg md:text-xl text-gray-300 mt-6 italic">
+                    এই রোবটটি শিশুদের জন্য একটি বিশ্বস্ত বন্ধু এবং মানসিক সহায়তার একটি সহজ মাধ্যম হিসেবে কাজ করবে।
+                </p>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 8 -->
+        <section id="history-story-box" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৮: Hisstory Story box (JCPSC'ian 2025)</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: Preserve the past ,inspire the future .</p>
+
+            <img src="https://i.ibb.co/V0t8HNtX/IMG-20250924-WA0004.jpg" alt="History Story Box Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    History Story Box হলো একটি উদ্ভাবনী উদ্যোগ, যার লক্ষ্য শিক্ষার্থীদের স্মৃতি, অনুভূতি, ও হতাশাগুলো একটি বাক্সে সংরক্ষণ করা। এই প্রকল্পের মূল প্রতিপাদ্য হলো 'অতীতকে সংরক্ষণ করে ভবিষ্যৎকে অনুপ্রাণিত করা' (Preserve the past, inspire the future)।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">উপকারিতা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>স্মৃতি ও ঐতিহ্য সংরক্ষণ:</b> এটি শিক্ষার্থীদের ব্যক্তিগত জীবনের গল্প ও স্মৃতিগুলো স্থায়ীভাবে সংরক্ষণ করে, যা স্কুলের ঐতিহ্যের অংশ হয়ে ওঠে।</li>
+                    <li><b>মানসিক স্বাস্থ্য ও আবেগ প্রকাশ:</b> এটি শিক্ষার্থীদের জন্য একটি নিরাপদ প্ল্যাটফর্ম, যেখানে তারা নির্ভয়ে নিজেদের অনুভূতি প্রকাশ করতে পারে, যা মানসিক চাপ কমাতে সাহায্য করে।</li>
+                    <li><b>ভবিষ্যৎ প্রজন্মের অনুপ্রেরণা:</b> সংরক্ষিত গল্পগুলো ভবিষ্যতের শিক্ষার্থীদের জন্য অনুপ্রেরণার উৎস হিসেবে কাজ করে, কারণ তারা তাদের পূর্বসূরিদের চ্যালেঞ্জ ও সফলতা সম্পর্কে জানতে পারে।</li>
+                    <li><b>ব্যক্তিগত সংযোগ স্থাপন:</b> এটি শিক্ষার্থীদের মধ্যে পারস্পরিক বোঝাপড়া ও সংহতি বাড়াতে সাহায্য করে, যখন তারা একে অপরের গল্পের সাথে নিজেদের মিল খুঁজে পায়।</li>
+                    <li><b>সৃজনশীলতা বৃদ্ধি:</b> শিক্ষার্থীরা তাদের অনুভূতিগুলো গল্প, কবিতা বা অন্য সৃজনশীল উপায়ে প্রকাশ করতে পারে, যা তাদের আত্ম-প্রকাশের ক্ষমতাকে উন্নত করে।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 9 -->
+        <section id="book-passport" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ৯: Book Passport</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: "Explore knowledge, know yourself."</p>
+
+            <img src="https://i.ibb.co/F41z9XmJ/IMG-20250924-WA0015.jpg" alt="Book Passport Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    Book Passport জেসিপিএসসির লাইব্রেরীতে একটি অভিনব ধারণা যা শিক্ষার্থীদের পাঠ্যাভ্যাস এবং বই পড়ার প্রতি আগ্রহ বাড়াবে। এটি একটি ব্যক্তিগত “পাসপোর্ট” বা ডায়েরির মতো কাজ করবে, যেখানে শিক্ষার্থী পড়া বইয়ের তালিকা, রিভিউ ও অর্জিত স্কিলগুলো নথিভুক্ত করতে পারবে। এটি লাইব্রেরীতে একটি খেলাধুলার মতো উৎসাহ এবং নিজেকে পরিমাপ করার সুযোগ নিয়ে আসবে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">উপকারিতা:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li>শিক্ষার্থীদের পাঠ্যাভ্যাস উন্নয়ন করবে।</li>
+                    <li>বই পড়াকে আকর্ষণীয় এবং চ্যালেঞ্জিং করে তুলবে।</li>
+                    <li>প্রতিটি বই পড়ার পরে নিজের অভিজ্ঞতা এবং রিভিউ নোট করার সুযোগ দেবে।</li>
+                    <li>পড়ার দক্ষতা, বিশ্লেষণ ক্ষমতা ও সমালোচনামূলক চিন্তাশক্তি বৃদ্ধি করবে।</li>
+                    <li>লাইব্রেরীতে সক্রিয় অংশগ্রহণ এবং নিয়মিত পাঠক তৈরিতে সহায়ক হবে।</li>
+                    <li>শিক্ষার্থীদের মধ্যে পড়া নিয়ে বন্ধুত্বপূর্ণ প্রতিযোগিতা এবং উৎসাহ তৈরি করবে।</li>
+                    <li>শিক্ষার্থীর অগ্রগতি ও অর্জন সহজে পর্যবেক্ষণযোগ্য করবে।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 10 -->
+        <section id="national-appreciation-movement" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ১০: National Appreciation movement</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য :one day of praise ,A lifetime a confidence.</p>
+
+            <img src="https://i.ibb.co/pBLpzSDT/IMG-20250924-WA0014.jpg" alt="National Appreciation Movement Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    এটি এমন একটি দিন, যেখানে বছরের একটি নির্দিষ্ট দিনে সকলে সবার ভালো কাজের প্রশংসা করবে। এর মাধ্যমে সমাজে ইতিবাচকতা ও একতা বৃদ্ধি পাবে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">মূল দিকগুলো হলো:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>লক্ষ্য:</b> সমাজের সব ক্ষেত্রে প্রশংসা ও কৃতজ্ঞতার সংস্কৃতি গড়ে তোলা।</li>
+                    <li><b>পালনের ধরণ:</b> একটি নির্দিষ্ট দিনে ব্যক্তিগতভাবে বা ডিজিটাল প্ল্যাটফর্মে একে অপরের ভালো কাজের স্বীকৃতি দেওয়া।</li>
+                    <li><b>ক্ষেত্র:</b> যেকোনো ছোট বা বড় ভালো কাজের প্রশংসা করা যেতে পারে, যেমন: একজন শিক্ষককে ধন্যবাদ দেওয়া বা সহকর্মীর প্রতি কৃতজ্ঞতা প্রকাশ করা।</li>
+                    <li><b>প্রভাব:</b> মানুষের আত্মবিশ্বাস ও দায়িত্ববোধ বাড়ানো, এবং সমাজে সম্প্রীতি প্রতিষ্ঠা করা।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 11 -->
+        <section id="dream-map-program" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ১১: Dream Map program.</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: Where aspirations take fight .</p>
+
+            <img src="https://i.ibb.co/ZRBqv2m0/IMG-20250924-WA0012.jpg" alt="Dream Map Program Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    ড্রিম ম্যাপ প্রোগ্রাম : হলো এমন একটি পদ্ধতি, যেখানে মানুষ তাদের লক্ষ্য ও স্বপ্নগুলো ছবি বা চিত্র দিয়ে একটি ভিজ্যুয়াল কোলাজের মাধ্যমে ফুটিয়ে তোলে। এই ম্যাপটি মানুষকে তাদের স্বপ্নের প্রতি মনোযোগী হতে এবং সেগুলোকে বাস্তবে রূপ দিতে সাহায্য করে।
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-teal-300">পয়েন্ট আকারে বিবরণ</h3>
+                        <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                            <li><b>লক্ষ্য:</b> ব্যক্তিগত এবং পেশাগত লক্ষ্যগুলোকে দৃশ্যমান করে তোলা।</li>
+                            <li><b>পদ্ধতি:</b> ম্যাগাজিন, ছবি বা আঁকা চিত্র দিয়ে একটি পোস্টার বোর্ডে কোলাজ তৈরি করা।</li>
+                            <li><b>উপকারিতা:</b> এটি অনুপ্রেরণা জোগায় এবং লক্ষ্য পূরণের জন্য মনোযোগী থাকতে সাহায্য করে।</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-teal-300">শিশু ও যুবকদের ক্ষেত্রে ভূমিকা:</h3>
+                        <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                            <li><b>লক্ষ্য নির্ধারণ:</b> ছোটবেলা থেকেই তাদের ভবিষ্যৎ সম্পর্কে ভাবতে ও লক্ষ্য ঠিক করতে সাহায্য করে।</li>
+                            <li><b>অনুপ্রেরণা:</b> প্রতিদিনের জীবনে একটি দৃশ্যমান অনুপ্রেরণার উৎস হিসেবে কাজ করে।</li>
+                            <li><b>সৃজনশীলতা:</b> তাদের কল্পনাশক্তি এবং সৃজনশীলতাকে বিকশিত করে।</li>
+                            <li><b>আত্মবিশ্বাস:</b> ইতিবাচক মানসিকতা তৈরি করে এবং নিজেদের স্বপ্ন পূরণের জন্য আত্মবিশ্বাসী করে তোলে।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 12 -->
+        <section id="art-village" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ১২: Art Village</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: Where culture breathes under the open sky.</p>
+
+            <img src="https://i.ibb.co/gb88jfJC/IMG-20250924-WA0013.jpg" alt="Art Village Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    'আর্ট ভিলেজ' হলো একটি স্থান যেখানে খোলা আকাশের নিচে শিল্প ও সংস্কৃতির চর্চা করা হবে। এটি একটি মিলনকেন্দ্র, যেখানে শিল্পী, কবি, ও সাধারণ মানুষ একত্রিত হয়ে সৃজনশীলতাকে উদযাপন করবে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">মূল দিকগুলো:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>শিশুদের জন্য:</b> শিশুরা সরাসরি শিল্পীদের কাছ থেকে শিখতে পারবে, যা তাদের সৃজনশীলতা ও সাংস্কৃতিক জ্ঞান বাড়াতে সাহায্য করবে।</li>
+                    <li><b>সমাজের জন্য:</b> এটি স্থানীয় শিল্পকে বাঁচিয়ে রাখবে, মানুষের মধ্যে ঐক্য তৈরি করবে এবং প্রতিভাবান শিল্পীদের জন্য একটি প্ল্যাটফর্ম হিসেবে কাজ করবে।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Innovative Idea Section 13 -->
+        <section id="heritage-train" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">উদ্ভাবনী ধারণা ১৩: Heritage Train Journey</h2>
+            <p class="text-lg md:text-xl text-teal-300 mb-8 italic">প্রতিপাদ্য: "Our Train, the Carrier of Our Culture"</p>
+
+            <img src="https://i.ibb.co/bMK7p5PQ/IMG-20250924-WA0007.jpg" alt="Heritage Train Journey Idea" class="mx-auto rounded-lg shadow-lg border-2 border-teal-500/30 w-full max-w-4xl object-contain mb-12">
+
+            <div class="section-card p-8 md:p-12 text-left">
+                 <p class="text-lg md:text-xl text-gray-300 mb-6">
+                    হেরিটেজ ট্রেন এমন একটি বিশেষ ট্রেন, যা শুধুমাত্র উৎসবের দিনগুলোতে চলবে। এটি কেবল একটি বাহন নয়, বরং এটি আমাদের ঐতিহ্য ও সংস্কৃতির প্রতিচ্ছবি। ট্রেনের প্রতিটি বগি সুসজ্জিত থাকবে বিভিন্ন লোকশিল্প, লোকগল্প, এবং ঐতিহ্যের প্রতীক দিয়ে। এটি বিশেষ করে শিশু এবং তরুণদের জন্য তৈরি করা হয়েছে, যাতে তারা আমাদের সমৃদ্ধ ইতিহাস ও সংস্কৃতি সম্পর্কে জানতে পারে এবং এর সঙ্গে একাত্ম হতে পারে।
+                </p>
+                <h3 class="text-2xl font-bold mb-4 text-teal-300">এর বিশেষত্ব:</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-300">
+                    <li><b>শিক্ষামূলক ভ্রমণ:</b> ট্রেনের প্রতিটি বগিতে থাকবে আমাদের ঐতিহ্যবাহী গল্প, যা শিশুরা অডিও-ভিজ্যুয়াল মাধ্যমে উপভোগ করতে পারবে।</li>
+                    <li><b>সৃজনশীলতা ও আনন্দ:</b> যাত্রার সময় বিভিন্ন সাংস্কৃতিক অনুষ্ঠানের আয়োজন করা হবে, যেমন লোকসংগীত, পুতুল নাচ, এবং ছোট নাটিকা।</li>
+                    <li><b>ঐতিহ্যের সঙ্গে সংযোগ:</b> এই ট্রেনটি শিশুদেরকে বাংলাদেশের প্রাচীন স্থাপনা, ঐতিহাসিক স্থান, এবং ঐতিহ্যবাহী উৎসবগুলোর সঙ্গে পরিচয় করিয়ে দেবে।</li>
+                    <li><b>ভবিষ্যৎ প্রজন্মের জন্য:</b> এই উদ্যোগের মাধ্যমে নতুন প্রজন্ম তাদের শেকড়ের সঙ্গে যুক্ত হতে পারবে এবং নিজেদের সংস্কৃতিকে গর্বের সঙ্গে গ্রহণ করতে শিখবে।</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="my-16 md:my-24 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">পরিশেষে</h2>
+             <div class="section-card p-8 md:p-12">
+                <p class="max-w-4xl mx-auto text-lg md:text-xl text-gray-300 mb-10">
+                    এই হেরিটেজ ট্রেনের গতির শেষ সীমানায় এসে আমাদের উদ্ভাবনী ভাবনার যাত্রাও সমাপ্ত হলো। এই যাত্রার শুরু থেকে শেষ পর্যন্ত আমাদের পাশে থাকার জন্য আপনাদের সকলকে ধন্যবাদ ও কৃতজ্ঞতা।
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div>
+                        <h3 class="text-2xl font-bold text-teal-300">উদ্ভাবক:</h3>
+                        <p class="text-lg text-gray-200 mt-2">মোঃ তুহিন উদ্দিন পার্থ</p>
+                        <p class="text-md text-gray-400">জাতীয় শিশু-যুব কল্যাণ কর্মসূচি*।</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-teal-300">সদস্য :</h3>
+                        <p class="text-lg text-gray-200 mt-2">মোঃ শাখাওয়াত হোসেন আবরার</p>
+                        <p class="text-md text-gray-400">জাতীয় শিশু-যুব কল্যাণ কর্মসূচি।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-transparent py-8 text-center border-t border-gray-800">
+        <div class="container mx-auto">
+            <p class="text-gray-400">প্রজেক্ট উপস্থাপন: জাতীয় শিশু-যুব কল্যাণ কর্মসূচি (NCYWP)</p>
+            <p class="text-gray-500 mt-2">&copy; ২০২৫ | জালালাবাদ ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজ। সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#64ffda';
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 6000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2.5) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                let color = '#64ffda';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(100, 255, 218, ${opacityValue * 0.8})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            setCanvasSize();
+            init();
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Scroll reveal effect
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                } else {
+                    // reveals[i].classList.remove('active'); // Optional: remove to re-animate on scroll up
+                }
+            }
+        }
+        window.addEventListener('scroll', revealElements);
+
+        // Initial calls
+        setCanvasSize();
+        init();
+        animate();
+        revealElements();
+    </script>
+</body>
+</html>
+
